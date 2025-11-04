@@ -13,11 +13,31 @@
 @endif
 
 
+
+
 <p>Trenutno je {{$sat}}h </p>
     <p>Trenutno vreme je {{$trenutnoVreme}} </p>
+
+
+
+
+
+
+<h1>Poslednjih 6 proizvoda</h1>
+
+@if($products->isEmpty())
+    <p>Nema proizvoda.</p>
+@else
+    <ul>
+        @foreach($products as $product)
+      
+
+            <li>
+                <strong>{{ $product->name }}</strong> - {{ $product->description }} - {{ $product->price }}RSD
+            </li>
+        @endforeach
+    </ul>
+@endif
+
+
 @endsection
-
-
-
-
-

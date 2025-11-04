@@ -14,5 +14,6 @@ route::get('/shop', [ShopController::class, 'index']);
 
 Route::get('/welcome', [WelcomeController::class, 'index']);
 
+Route::get("/admin/all-contacts", [ContactController::class, 'getAllContacts']);
 
 Route::view('/about', 'about');

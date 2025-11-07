@@ -39,5 +39,20 @@
     </ul>
 @endif
 
+<form action="/send-contact" method="POST">
+@if ($errors->any())
+   <p>Greska je: {{ $errors->first() }}</p>
+@endif
+
+    {{ csrf_field() }}
+    <input name="email" type="email" placeholder="Unesite vašu email adresu">
+    <input name="subject" type="text" placeholder="Unesite naslov poruke">
+    <textarea name="description"></textarea>
+    <button>Pošalji poruku</button>
+</form>
+
+
+
+
 
 @endsection

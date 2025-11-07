@@ -26,6 +26,12 @@ class Product extends Model
         'price' => 'decimal:2',
         'amount' => 'integer',
     ];
+
+    public function getImageUrlAttribute()
+{
+    return $this->image ? asset('storage/' . $this->image) : null;
+}
+
 }
  
 

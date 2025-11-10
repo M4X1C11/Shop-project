@@ -21,6 +21,12 @@
                 <li class="nav-item">
                     <a class="nav-link {{ Request::is('contact') ? 'active' : '' }}" href="{{ url('/contact') }}">Contact</a>
                 </li>
+                  <li class="nav-item">
+                    <a class="nav-link {{ Request::is('admin/add-product') ? 'active' : '' }}" href="{{ url('/admin/add-product') }}">Add Product</a>
+                </li>
+                  <li class="nav-item">
+                    <a class="nav-link {{ Request::is('admin/products') ? 'active' : '' }}" href="{{ url('admin/products') }}">Products</a>
+                </li>
             </ul>
         </div>
     </div>

@@ -59,4 +59,39 @@ public function index()
     return view('admin.products', compact('products'));
 }
 
+
+public function delete($product)
+{
+    // SELECT * FROM products WHERE id = $product LIMIT 1
+    $singleProduct = Product::where(['id' => $product])->first();
+
+    if ($singleProduct === null) {
+        die("OVAJ PROIZVOD NE POSTOJI!");
+    }
+
+    // Obrisi proizvod
+    $singleProduct->delete();
+
+    // Vrati nazad na listu proizvoda
+    return redirect()->back();
+}
+
+// dodajem edit za sledeci cas
+
+
+// public function edit($product)
+// {
+//     // SELECT * FROM products WHERE id = $product LIMIT 1
+//     $singleProduct = Product::where(['id' => $product])->first();
+
+//     if ($singleProduct === null) {
+//         die("OVAJ PROIZVOD NE POSTOJI!");
+//     }
+
+//     // Vrati view za izmenu proizvoda
+//     return view('editProduct', compact('singleProduct'));
+// }
+
+
+
 }

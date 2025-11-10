@@ -27,6 +27,9 @@
                   <li class="nav-item">
                     <a class="nav-link {{ Request::is('admin/products') ? 'active' : '' }}" href="{{ url('admin/products') }}">Products</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ Request::is('admin/all-contacts') ? 'active' : '' }}" href="{{ url('admin/all-contacts') }}">All Contacts</a>
+                </li>
             </ul>
         </div>
     </div>

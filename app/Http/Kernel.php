@@ -64,5 +64,9 @@ class Kernel extends HttpKernel
         'signed' => \App\Http\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
+        
+        // --- OVE DVE LINIJE SU KLJUČNE, DODAT JE 'admin' ---
+        'test' => \App\Http\Middleware\TestMiddleware::class, 
+        'admin' => \App\Http\Middleware\AdminCheck::class, 
     ];
 }

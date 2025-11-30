@@ -7,7 +7,16 @@ use App\Http\Controllers\WelcomeController;
 use App\Http\Controllers\AdminController;
 
 // -------------------------------------------
-// Kontakt rute
+// JAVNE RUTE (Shop, Welcome, About)
+// -------------------------------------------
+
+Route::get('/', [WelcomeController::class, 'index'])->name('welcome');
+Route::get('/welcome', [WelcomeController::class, 'index']);
+Route::get('/shop', [ShopController::class, 'index'])->name('shop');
+Route::view('/about', 'about')->name('about');
+
+// -------------------------------------------
+// JAVNE RUTE (Kontakt)
 // -------------------------------------------
 
 // Forma za kontakt
@@ -16,43 +25,47 @@ Route::get('/contact', [ContactController::class, 'index'])->name('contact.form'
 // Slanje kontakta
 Route::post('/send-contact', [ContactController::class, 'sendContact'])->name('contact.send');
 
-// Lista svih kontakata (admin)
-Route::get('/admin/all-contacts', [ContactController::class, 'getAllContacts'])->name('admin.contacts');
-
-// Edit kontakt
-Route::get('/admin/edit-contact/{contact}', [ContactController::class, 'editContact'])->name('admin.editContact');
-Route::put('/admin/update-contact/{contact}', [ContactController::class, 'updateContact'])->name('admin.updateContact');
-
-// Delete kontakt
-Route::delete('/admin/delete-contact/{contact}', [ContactController::class, 'destroyContact'])->name('admin.deleteContact');
-
 
 // -------------------------------------------
-// Proizvodi (AdminController) rute
+// ADMIN RUTE (Sve rute ovde su zaštićene)
 // -------------------------------------------
 
-// Lista proizvoda (admin)
-Route::get('/admin/products', [AdminController::class, 'index'])->name('admin.products');
+// Ova grupa primenjuje:
+// 1. 'auth' -> Korisnik mora biti prijavljen.
+// 2. 'admin' -> Mora imati 'admin' rolu (tvoj AdminCheck::class).
+// 3. 'prefix('admin')' -> Sve rute počinju sa /admin/...
 
-// Dodaj proizvod
-Route::get('/admin/add-product', [AdminController::class, 'create'])->name('admin.addProduct');
-Route::post('/admin/add-product', [AdminController::class, 'store'])->name('admin.addProduct.store');
+Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
+    
+    // --- Rute za Proizvode (AdminController) ---
 
-// Edit proizvod
-Route::get('/admin/edit-product/{product}', [AdminController::class, 'edit'])->name('admin.editProduct');
+    // Lista proizvoda (admin)
+    Route::get('/products', [AdminController::class, 'index'])->name('admin.products');
 
-// Update proizvod
-Route::put('/admin/update-product/{product}', [AdminController::class, 'update'])->name('admin.updateProduct');
+    // Dodaj proizvod (ISPRAVLJENI NAZIVI)
+    Route::get('/add-product', [AdminController::class, 'create'])->name('admin.add-product');
+    Route::post('/add-product', [AdminController::class, 'store'])->name('admin.add-product.store');
 
-// Delete proizvod
-Route::delete('/admin/delete-product/{product}', [AdminController::class, 'delete'])->name('admin.deleteProduct');
+    // Edit proizvod (ISPRAVLJENI NAZIVI)
+    Route::get('/edit-product/{product}', [AdminController::class, 'edit'])->name('admin.edit-product');
+    Route::put('/update-product/{product}', [AdminController::class, 'update'])->name('admin.update-product');
+
+    // Delete proizvod (ISPRAVLJENI NAZIVI)
+    Route::delete('/delete-product/{product}', [AdminController::class, 'delete'])->name('admin.delete-product');
 
 
-// -------------------------------------------
-// Ostale rute (Shop, Welcome, About)
-// -------------------------------------------
+    // --- Rute za Kontakte (ContactController) ---
 
-Route::get('/', [WelcomeController::class, 'index'])->name('welcome');
-Route::get('/welcome', [WelcomeController::class, 'index']);
-Route::get('/shop', [ShopController::class, 'index'])->name('shop');
-Route::view('/about', 'about')->name('about');
+    // Lista svih kontakata (admin)
+    // Ova ruta ima 'auth' i 'admin' iz grupe, i dodatno 'test' middleware
+    Route::get('/all-contacts', [ContactController::class, 'getAllContacts'])
+        ->middleware('test') // 'test' je alias za TestMiddleware
+        ->name('admin.contacts');
+
+    // Edit kontakt (ISPRAVLJENI NAZIVI)
+    Route::get('/edit-contact/{contact}', [ContactController::class, 'editContact'])->name('admin.edit-contact');
+    Route::put('/update-contact/{contact}', [ContactController::class, 'updateContact'])->name('admin.update-contact');
+
+    // Delete kontakt (ISPRAVLJENI NAZIVI)
+    Route::delete('/delete-contact/{contact}', [ContactController::class, 'destroyContact'])->name('admin.delete-contact');
+});

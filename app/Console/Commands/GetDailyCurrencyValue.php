@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use App\Models\ExchangeRates;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
 
@@ -26,7 +28,23 @@ class GetDailyCurrencyValue extends Command
      */
    public function handle()
     {
-        $response = Http::get(url: "https://kurs.resenje.org/api/v1/currencies/eur/rates/today");
-        dd($response->json()); 
+$currencies = ["usd", "eur", "rub"];
+
+foreach ($currencies as $currency)
+{
+
+    $todayCurrency = ExchangeRates::getCurrencyForToday($currency);
+
+        if($todayCurrency !== null)
+        {
+            continue;
+        }
+
+
+
+
+    $response = Http::get(url: "https://kurs.resenje.org/api/v1/currencies/$currency/rates/today");
+    ExchangeRates::create(['currency' => $currency, 'value' => $response->json()['exchange_middle']]);
+}
     }
 }

@@ -48,7 +48,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
 
     // Edit proizvod (ISPRAVLJENI NAZIVI)
     Route::get('/edit-product/{product}', [AdminController::class, 'edit'])->name('admin.edit-product');
-    Route::put('/update-product/{product}', [AdminController::class, 'update'])->name('admin.update-product');
+    Route::put('/update-product/{product}', [AdminController::class, 'update'])->name('admin.products.update');
 
     // Delete proizvod (ISPRAVLJENI NAZIVI)
     Route::delete('/delete-product/{product}', [AdminController::class, 'delete'])->name('admin.delete-product');

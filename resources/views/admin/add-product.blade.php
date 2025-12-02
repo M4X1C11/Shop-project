@@ -26,7 +26,7 @@
 
 @section('forma')
 <div class="container mt-3 mb-5">
-    <form action="{{ route('admin.add-product.store') }}" method="POST" enctype="multipart/form-data" class="border p-4 rounded bg-light shadow-sm">
+<form action="{{ route('products.store') }}" method="POST">
         @csrf
 
         <div class="mb-3">

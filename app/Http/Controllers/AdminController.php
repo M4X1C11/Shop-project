@@ -3,12 +3,28 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\SaveProduct;
+use App\Models\Product;
 use App\Repositories\ProductRepository;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
-    private $productRepo;
+
+  public function index()
+    {
+        $products = $this->productRepo->all();
+        return view('admin.products', compact('products'));
+    }
+
+
+public function permalink(Product $product)
+{
+   return view('permalink', compact('product'));
+}
+
+
+
+  private $productRepo;
 
     public function __construct(ProductRepository $productRepo)
     {
@@ -26,12 +42,13 @@ class AdminController extends Controller
         return redirect("/admin/products")->with('success', 'Proizvod uspešno dodat!');
     }
 
-    public function index()
-    {
-        $products = $this->productRepo->all();
-        return view('admin.products', compact('products'));
-    }
 
+
+
+
+
+
+    
     public function delete($id)
     {
         $deleted = $this->productRepo->delete($id);

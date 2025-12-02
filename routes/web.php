@@ -5,6 +5,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\WelcomeController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\ShoppingCartController;
 
 // -------------------------------------------
 // JAVNE RUTE (Welcome)
@@ -19,7 +20,12 @@ Route::controller(WelcomeController::class)->group(function () {
 // -------------------------------------------
 Route::controller(ShopController::class)->group(function () {
     Route::get('/shop', 'index')->name('shop');
+    Route::get('/products/{product}', [AdminController::class, 'permalink'])->name("products.permalink");
 });
+
+route::post("/cart/add", [ShoppingCartController::class, "AddToCart"])->name("cart.add");
+
+Route::get('/cart', [ShoppingcartController::class, 'index'])->name('cart.index');
 
 // -------------------------------------------
 // JAVNE RUTE (About - statična stranica)

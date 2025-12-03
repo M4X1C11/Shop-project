@@ -17,23 +17,23 @@ class ShoppingCartController extends Controller
     }
 
     public function addToCart(AddToCartRequest $request)
-    {
-        // Dohvati proizvod iz baze
-        $product = Product::where(['id' => $request->id])->first();
+{
+    // Dohvati proizvod iz baze
+    $product = Product::where(['id' => $request->id])->first();
 
-        // Proveri da li ima dovoljno na stanju
-        if ($product->amount < $request->amount) {
-            return redirect()->back()->withErrors(['amount' => 'Not enough stock available.']);
-        }
-
-        // Dodaj proizvod u sesiju pod ključem 'cart' sa imenom i količinom
-        Session::push('cart', [
-            'product_id' => $product->id,
-            'name' => $product->name,
-            'amount' => $request->amount,
-        ]);
-
-        // Preusmeri na prikaz korpe
-        return redirect()->route('cart.index');
+    // Proveri da li ima dovoljno na stanju
+    if ($product->amount < $request->amount) {
+        return redirect()->back()->withErrors(['amount' => 'Not enough stock available.']);
     }
+
+    // Dodaj proizvod u sesiju sa imenom, količinom i cenom
+    Session::push('cart', [
+        'product_id' => $product->id,
+        'name' => $product->name,
+        'amount' => $request->amount,
+        'price' => $product->price, 
+    ]);
+
+    return redirect()->route('cart.index');
+}
 }

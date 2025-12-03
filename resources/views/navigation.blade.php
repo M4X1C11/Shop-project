@@ -30,6 +30,9 @@
                 <li class="nav-item">
                     <a class="nav-link {{ Request::is('admin/all-contacts') ? 'active' : '' }}" href="{{ url('admin/all-contacts') }}">All Contacts</a>
                 </li>
+                  <li class="nav-item">
+                    <a class="nav-link {{ Request::is('cart') ? 'active' : '' }}" href="{{ url('/cart') }}">Cart</a>
+                </li>
             </ul>
         </div>
     </div>

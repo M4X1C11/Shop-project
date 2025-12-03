@@ -5,6 +5,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\WelcomeController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ShoppingCartController;
 
 // -------------------------------------------
@@ -23,10 +24,19 @@ Route::controller(ShopController::class)->group(function () {
     Route::get('/products/{product}', [AdminController::class, 'permalink'])->name("products.permalink");
 });
 
-route::post("/cart/add", [ShoppingCartController::class, "AddToCart"])->name("cart.add");
 
-Route::get('/cart', [ShoppingcartController::class, 'index'])->name('cart.index');
 
+
+Route::middleware('auth')->group(function () {
+    // Dodavanje proizvoda u korpu
+    Route::post('/cart/add', [ShoppingCartController::class, 'AddToCart'])->name('cart.add');
+
+    // Prikaz korpe
+    Route::get('/cart', [ShoppingCartController::class, 'index'])->name('cart.index');
+
+    // Checkout
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+});
 // -------------------------------------------
 // JAVNE RUTE (About - statična stranica)
 // -------------------------------------------
